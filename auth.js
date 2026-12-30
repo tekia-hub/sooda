@@ -38,6 +38,7 @@
   }
 
   var modalEl = null;
+  var mode = 'login';
 
   function buildModal() {
     if (modalEl) return modalEl;
@@ -68,8 +69,6 @@
     modalEl = wrap;
     return wrap;
   }
-
-  var mode = 'login';
 
   function setMode(m) {
     mode = m;
@@ -117,9 +116,30 @@
     };
   }
 
+  async function migrateGuestIfNeeded(userId) {
+    var guest = ensureGuestId();
+    if (!guest || guest === userId) return;
+    var flagKey = 'sooda_migrated_' + userId + '_' + guest;
+    if (localStorage.getItem(flagKey) === '1') return;
+    try {
+      var r = await sb.rpc('migrate_guest_data', { p_guest_id: guest });
+      if (!r.error) {
+        localStorage.setItem(flagKey, '1');
+      }
+    } catch (e) {}
+  }
+
   async function refreshNav() {
     var navbar = document.querySelector('.navbar');
     if (!navbar) return;
+
+    // پنهان کردن دکمه‌های ثابت «ورود» داخل نوبار لندینگ
+    navbar.querySelectorAll('a,button').forEach(function (el) {
+      if (el.classList.contains('auth-nav-btn') || el.classList.contains('theme-toggle-btn')) return;
+      var t = (el.textContent || '').trim();
+      if (t === 'ورود') el.style.display = 'none';
+    });
+
     var btn = navbar.querySelector('.auth-nav-btn');
     if (!btn) {
       btn = document.createElement('button');
@@ -159,7 +179,9 @@
     var r = await sb.auth.getSession();
     var session = r && r.data ? r.data.session : null;
     var current = localStorage.getItem(CLIENT_KEY);
+
     if (session && session.user) {
+      await migrateGuestIfNeeded(session.user.id);
       if (current !== session.user.id) {
         setActiveClientId(session.user.id);
         location.reload();

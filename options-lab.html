@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دیده‌بان سودا — آپشن، سهام، صندوق و کالا</title>
+<script src="config.js"></script>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-a:#8de2d8; --bg-b:#dbe7e9; --bg-c:#e8dfc9;
+  --ink:#14304d; --ink-soft:#425e78;
+  --teal:#14b8a6; --mint:#2dd4bf; --navy:#1b365d;
+  --glass-a:0.12; --glass-b:0.05;
+  --glass-blur:10px; --glass-sat:185%;
+  --shadow-soft:0 22px 48px -16px rgba(18,43,70,.16);
+  --pos:#0d9488; --neg:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  color:var(--ink); min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(900px 520px at 8% 8%, rgba(141,226,216,.85), transparent 60%),
+    radial-gradient(760px 460px at 92% 12%, rgba(168,216,255,.55), transparent 62%),
+    radial-gradient(700px 520px at 50% 88%, rgba(232,223,201,.85), transparent 65%),
+    linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 48%,var(--bg-c) 100%);
+  background-attachment:fixed;
+}
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,calc(var(--glass-a) + .04)) 0%,rgba(235,246,248,var(--glass-b)) 48%,rgba(255,255,255,var(--glass-a)) 100%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.85),inset 0 -1px 2px rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.14),var(--shadow-soft);
+  overflow:hidden;
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:linear-gradient(125deg,rgba(255,138,101,.75) 0%,rgba(255,255,255,.95) 15%,rgba(77,208,225,.82) 34%,rgba(255,255,255,.45) 54%,rgba(100,181,246,.85) 76%,rgba(186,104,200,.65) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;
+}
+.glass::after{
+  content:"";position:absolute;inset:2px;border-radius:inherit;
+  background:radial-gradient(circle at 10% 8%, rgba(255,255,255,.68) 0%, transparent 22%),radial-gradient(circle at 90% 10%, rgba(255,255,255,.45) 0%, transparent 20%);
+  pointer-events:none;z-index:2;
+}
+.glass-content{position:relative;z-index:4}
+.wrap{width:min(1360px,95vw);margin-inline:auto}
+a{color:inherit}
+
+/* نوبار */
+.nav-shell{position:sticky;top:12px;z-index:50;margin-top:12px}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border-radius:999px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;text-decoration:none;}
+.brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),0 6px 14px -6px rgba(20,184,166,.45);overflow:hidden}
+.nav-links{display:flex;gap:20px;list-style:none;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
+.nav-links a{text-decoration:none}
+.nav-links a.active{color:var(--ink);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:999px;font-family:inherit;font-weight:700;font-size:.86rem;text-decoration:none;cursor:pointer;border:0;transition:.18s}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6 55%,#0ea5e9);box-shadow:0 10px 22px -10px rgba(15,118,110,.65),inset 0 1px 1px rgba(255,255,255,.45)}
+.btn-glass{color:var(--ink);background:rgba(255,255,255,.25);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
+.btn-sm{padding:7px 14px;font-size:.8rem}
+
+/* هدر صفحه */
+.page-head{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;letter-spacing:-.02em}
+.page-head p{color:var(--ink-soft);font-size:.92rem;margin-top:6px}
+.kpi-row{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{padding:10px 16px;border-radius:18px;min-width:130px}
+.kpi small{display:block;font-size:.72rem;color:var(--ink-soft)}
+.kpi b{font-size:1.05rem;font-weight:800}
+
+/* نوار ابزار و تب‌ها */
+.toolbar{border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.tabs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:999px;border:0;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;background:rgba(255,255,255,.22);color:var(--ink-soft);backdrop-filter:blur(6px);transition:.2s}
+.tab.active{background:var(--ink);color:#fff;box-shadow:0 8px 18px -8px rgba(20,48,77,.45)}
+.tools-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;min-width:210px;box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
+.search-box input{border:0;background:transparent;font-family:inherit;font-size:.9rem;color:var(--ink);outline:none;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:6px 13px;border-radius:999px;border:0;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;background:rgba(255,255,255,.22);color:var(--ink-soft);transition:.18s}
+.chip.active{background:rgba(20,184,166,.22);color:#0f766e;box-shadow:inset 0 0 0 1px rgba(20,184,166,.45)}
+.chip-watch.active{background:rgba(245,158,11,.25);color:#92400e;box-shadow:inset 0 0 0 1px rgba(245,158,11,.55)}
+.chip-builder{background:rgba(20,48,77,.12);color:var(--ink);font-weight:700}
+.saved-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:4px;border-top:1px dashed rgba(20,48,77,.15)}
+.saved-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.35);font-size:.78rem;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.6)}
+.saved-chip.active{background:rgba(20,184,166,.25);border-color:rgba(20,184,166,.5)}
+.saved-chip .del{border:0;background:none;cursor:pointer;color:#b91c1c;font-weight:900}
+
+/* جدول */
+.table-shell{border-radius:30px;padding:10px 6px 6px;overflow:hidden}
+.table-scroll{overflow-x:auto;max-height:62vh;overflow-y:auto;padding:4px 10px 10px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.88rem;min-width:760px}
+thead th{position:sticky;top:0;z-index:5;background:rgba(235,246,248,.82);backdrop-filter:blur(8px);padding:11px 12px;text-align:right;font-size:.78rem;font-weight:700;color:var(--ink-soft);border-bottom:1px solid rgba(255,255,255,.65);cursor:pointer;white-space:nowrap}
+thead th:hover{color:var(--ink)}
+tbody tr{background:rgba(255,255,255,.14);backdrop-filter:blur(4px);transition:.15s;cursor:pointer}
+tbody tr:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+tbody td{padding:11px 12px;white-space:nowrap;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+tbody td:first-child{border-right:1px solid rgba(255,255,255,.35);border-radius:0 16px 16px 0}
+tbody td:last-child{border-left:1px solid rgba(255,255,255,.35);border-radius:16px 0 0 16px}
+.sym{font-weight:800;color:var(--ink)}
+.pos{color:var(--pos);font-weight:700}
+.neg{color:var(--neg);font-weight:700}
+.star-btn{background:none;border:0;font-size:1.15rem;cursor:pointer;line-height:1;opacity:.55;transition:.15s}
+.star-btn.on{opacity:1;color:#f59e0b;transform:scale(1.08)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:700}
+.pill-buy{background:rgba(20,184,166,.18);color:#0f766e}
+.pill-sell{background:rgba(220,38,38,.15);color:#b91c1c}
+.empty{padding:40px;text-align:center;color:var(--ink-soft);font-weight:600}
+
+/* کشوی جزئیات (Drawer) */
+.drawer-backdrop{position:fixed;inset:0;z-index:900;background:rgba(15,35,55,.28);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;z-index:950;width:min(560px,95vw);
+  transform:translateX(-102%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  border-radius:0 32px 32px 0;
+  background:linear-gradient(145deg,rgba(255,255,255,.78) 0%,rgba(235,246,248,.68) 50%,rgba(255,255,255,.74) 100%);
+  backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:18px 0 48px -18px rgba(15,35,55,.35);border-left:1px solid rgba(255,255,255,.8);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,.55);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:rgba(255,255,255,.25)}
+.drawer-title h3{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drawer-sub{font-size:.8rem;color:var(--ink-soft);margin-top:4px}
+.drawer-price-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:1.25rem;font-weight:900}
+.drawer-close{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.5);color:var(--ink);font-size:1.1rem;font-weight:900;display:grid;place-items:center;flex-shrink:0}
+.drawer-body{padding:16px 20px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.drawer-sec{border-radius:22px;padding:14px 16px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+.drawer-sec h4{font-size:.86rem;font-weight:800;color:var(--ink-soft);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.tf-pills{display:flex;gap:6px}
+.tf-pill{padding:4px 10px;border-radius:999px;border:0;font-family:inherit;font-size:.74rem;font-weight:700;cursor:pointer;background:rgba(255,255,255,.45);color:var(--ink-soft)}
+.tf-pill.active{background:var(--ink);color:#fff}
+.chart-wrap{width:100%;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.22);padding:6px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric-box{background:rgba(255,255,255,.35);border-radius:14px;padding:9px 10px;text-align:center}
+.metric-box small{display:block;font-size:.7rem;color:var(--ink-soft);margin-bottom:3px}
+.metric-box b{font-size:.88rem;font-weight:800}
+.power-bar{height:12px;border-radius:999px;overflow:hidden;display:flex;background:rgba(255,255,255,.4);margin:6px 0 8px}
+.power-buy{background:linear-gradient(90deg,#14b8a6,#2dd4bf)}
+.power-sell{background:linear-gradient(90deg,#f87171,#dc2626)}
+.power-labels{display:flex;justify-content:space-between;font-size:.76rem;font-weight:700}
+.orderbook-row{display:flex;align-items:center;gap:8px;font-size:.78rem;margin-top:4px}
+.ob-side{width:34px;font-weight:700}
+.ob-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
+.ob-bar{height:100%;border-radius:999px}
+.ob-price{width:86px;text-align:left;font-weight:700;font-size:.78rem}
+.chain-table{width:100%;border-collapse:collapse;font-size:.76rem;min-width:0}
+.chain-table th,.chain-table td{padding:6px 4px;text-align:right;border-bottom:1px solid rgba(255,255,255,.4);white-space:nowrap}
+.chain-table th{color:var(--ink-soft);font-weight:700;font-size:.72rem}
+.chain-table tr{cursor:pointer;transition:.15s}
+.chain-table tr:hover{background:rgba(255,255,255,.35)}
+.chain-table tr.current{background:rgba(20,184,166,.18);font-weight:800}
+.alert-form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.alert-form select,.alert-form input{font-family:inherit;font-size:.8rem;border-radius:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);padding:8px 10px;color:var(--ink);outline:none}
+.alert-form input{flex:1;min-width:110px}
+.alert-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.alert-item{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;background:rgba(255,255,255,.35);padding:6px 10px;border-radius:12px}
+.alert-del{border:0;background:none;cursor:pointer;color:#b91c1c;font-weight:900}
+
+/* مودال فیلترساز */
+.modal-backdrop{position:fixed;inset:0;z-index:980;background:rgba(15,35,55,.34);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal-glass{
+  width:min(640px,96vw);max-height:90vh;overflow-y:auto;border-radius:32px;padding:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.85) 0%,rgba(235,246,248,.78) 50%,rgba(255,255,255,.82) 100%);
+  backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 30px 70px -20px rgba(15,35,55,.45),inset 0 1px 2px rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.85);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head h3{font-size:1.1rem;font-weight:900}
+.modal-close{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.6);cursor:pointer;font-size:1rem;font-weight:900}
+.builder-row{display:grid;grid-template-columns:1.2fr .9fr 1fr 34px;gap:8px;align-items:center;margin-bottom:8px}
+.builder-row select,.builder-row input{
+  font-family:inherit;font-size:.82rem;padding:9px 10px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);color:var(--ink);outline:none;width:100%;
+}
+.builder-row .rm{border:0;background:rgba(220,38,38,.14);color:#b91c1c;border-radius:10px;height:36px;cursor:pointer;font-weight:900}
+.builder-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.builder-controls select{font-family:inherit;font-size:.82rem;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55)}
+.modal-footer{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;margin-top:14px}
+.rule-hint{font-size:.78rem;color:var(--ink-soft);margin-bottom:10px;line-height:1.7}
+
+/* توست */
+.toast{position:fixed;bottom:22px;right:22px;z-index:1200;padding:11px 18px;border-radius:16px;background:rgba(20,48,77,.92);color:#fff;font-size:.86rem;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+.footer{padding:24px 0 38px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--ink-soft)}
+@media(max-width:780px){
+  .nav-links{display:none}
+  .table-scroll{max-height:none}
+  .metric-grid{grid-template-columns:repeat(2,1fr)}
+  .builder-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav-shell">
+  <nav class="glass navbar">
+    <a href="./index.html" class="brand">
+      <span class="brand-mark"><img src="./favicon.svg" alt="سودا" style="width:100%;height:100%;object-fit:contain;padding:2px;"></span>
+      <span>سودا</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">خانه</a></li>
+      <li><a href="./dideban.html" class="active">دیده‌بان</a></li>
+      <li><a href="./index.html#pricing">تعرفه‌ها</a></li>
+    </ul>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass" id="resetFilters">پاک‌کردن فیلترها</button>
+      <a href="./index.html#waitlist" class="btn btn-primary">شروع رایگان</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <h1>دیده‌بان سودا</h1>
+      <p>پایش یکپارچه آپشن، سهام، صندوق‌ها و بورس کالا در یک میزکار شیشه‌ای</p>
+    </div>
+    <div class="kpi-row">
+      <div class="glass kpi"><small>نمادهای فعال</small><b id="kpiCount">۰</b></div>
+      <div class="glass kpi"><small>میانگین تغییر</small><b id="kpiAvg">۰٪</b></div>
+      <div class="glass kpi"><small>واچ‌لیست شما</small><b id="kpiWatch">۰</b></div>
+    </div>
+  </section>
+
+  <section class="glass toolbar">
+    <div class="tabs-row">
+      <div class="tabs" id="marketTabs">
+        <button class="tab active" data-market="option">آپشن</button>
+        <button class="tab" data-market="stock">سهام</button>
+        <button class="tab" data-market="fund">صندوق‌ها</button>
+        <button class="tab" data-market="commodity">کالا</button>
+      </div>
+      <div class="tools-right">
+        <div class="search-box">
+          <span style="opacity:.6">🔍</span>
+          <input id="searchInput" type="text" placeholder="جستجوی نماد یا دارایی پایه...">
+        </div>
+        <button class="chip chip-watch" id="watchOnlyBtn">★ فقط واچ‌لیست</button>
+        <button class="chip chip-builder" id="openBuilderBtn">⚙️ فیلترساز</button>
+      </div>
+    </div>
+    <div class="chips" id="chipFilters"></div>
+    <div class="saved-row" id="savedFiltersRow" style="display:none"></div>
+  </section>
+
+  <section class="glass table-shell">
+    <div class="table-scroll">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© ۱۴۰۵ سودا — دیده‌بان نسخه ۳ (فیلترساز بصری + ذخیره فیلترها)</div>
+    <div>داده‌های نمایش‌داده‌شده نمونه ساختاری هستند تا اتصال به منبع واقعی بازار.</div>
+  </footer>
+</main>
+
+<!-- کشوی جزئیات -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-title">
+      <h3>
+        <span id="drawerSym">—</span>
+        <button class="star-btn" id="drawerStar" title="واچ‌لیست">★</button>
+      </h3>
+      <div class="drawer-sub" id="drawerSub">—</div>
+      <div class="drawer-price-row">
+        <span id="drawerPrice">—</span>
+        <span id="drawerChange" class="pos">—</span>
+      </div>
+    </div>
+    <button class="drawer-close" id="drawerClose" aria-label="بستن">✕</button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+    <div class="drawer-sec">
+      <h4>
+        <span>نمودار کندل‌استیک</span>
+        <span class="tf-pills" id="drawerTfPills">
+          <button class="tf-pill" data-tf="1H">۱ ساعت</button>
+          <button class="tf-pill active" data-tf="24H">۲۴ ساعت</button>
+          <button class="tf-pill" data-tf="1W">۱ هفته</button>
+        </span>
+      </h4>
+      <div class="chart-wrap" id="drawerChartWrap"></div>
+    </div>
+
+    <div class="drawer-sec">
+      <h4><span>خلاصه تابلوخوانی و شاخص‌ها</span></h4>
+      <div class="metric-grid" id="drawerMetrics"></div>
+    </div>
+
+    <div class="drawer-sec">
+      <h4><span>قدرت خریدار و فروشنده حقیقی</span></h4>
+      <div class="power-bar">
+        <div class="power-buy" id="powerBuy" style="width:60%"></div>
+        <div class="power-sell" id="powerSell" style="width:40%"></div>
+      </div>
+      <div class="power-labels">
+        <span id="powerBuyLabel" class="pos">خریدار ۶۰٪</span>
+        <span id="powerSellLabel" class="neg">فروشنده ۴۰٪</span>
+      </div>
+      <div id="orderbookBox" style="margin-top:10px"></div>
+    </div>
+
+    <div class="drawer-sec" id="chainSec">
+      <h4><span id="chainTitle">زنجیره آپشن‌های مرتبط</span></h4>
+      <div style="overflow-x:auto">
+        <table class="chain-table" id="chainTable"></table>
+      </div>
+    </div>
+
+    <div class="drawer-sec">
+      <h4><span>هشدار قیمتی</span></h4>
+      <form class="alert-form" id="alertForm">
+        <select id="alertCondition">
+          <option value="above">بالاتر از</option>
+          <option value="below">پایین‌تر از</option>
+        </select>
+        <input type="number" id="alertThreshold" placeholder="قیمت هدف" step="any" required>
+        <button type="submit" class="btn btn-primary btn-sm">ثبت هشدار</button>
+      </form>
+      <div class="alert-list" id="alertList"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- مودال فیلترساز بصری -->
+<div class="modal-backdrop" id="builderModal">
+  <div class="modal-glass">
+    <div class="modal-head">
+      <h3>فیلترساز بصری سودا</h3>
+      <button class="modal-close" id="builderClose">✕</button>
+    </div>
+    <p class="rule-hint">
+      شرط‌ها را روی ستون‌های بازار فعلی بساز. می‌توانی ترکیب «همه (AND)» یا «حداقل یکی (OR)» را انتخاب کنی و فیلتر را با نام در Supabase ذخیره کنی.
+    </p>
+    <div id="builderRows"></div>
+    <button class="btn btn-glass btn-sm" id="addRuleBtn" type="button">+ افزودن شرط</button>
+
+    <div class="builder-controls">
+      <label style="font-size:.82rem;font-weight:700;">منطق ترکیب:</label>
+      <select id="builderLogic">
+        <option value="AND">همه شرط‌ها (AND)</option>
+        <option value="OR">حداقل یکی (OR)</option>
+      </select>
+      <input id="savedFilterName" type="text" placeholder="نام فیلتر برای ذخیره..." style="font-family:inherit;font-size:.82rem;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);flex:1;min-width:160px;">
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-primary btn-sm" id="applyRulesBtn" type="button">اعمال فیلتر</button>
+      <button class="btn btn-glass btn-sm" id="saveFilterBtn" type="button">ذخیره + اعمال</button>
+      <button class="btn btn-glass btn-sm" id="clearRulesBtn" type="button">پاک‌کردن شرط‌ها</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const cfg = window.SOODA_CONFIG || {};
+const supabase = (cfg.supabaseUrl && cfg.supabaseAnonKey)
+  ? createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
+  : null;
+
+const clientId = (() => {
+  const k = 'sooda_client_id';
+  let v = localStorage.getItem(k);
+  if (!v) { v = 'c-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); }
+  return v;
+})();
+
+const DATA = {
+  option: [
+    { symbol:'ض-خودرو-۶۴۰۰-بهمن', base:'خودرو', type:'خرید', strike:6400, expiry:'۱۴۰۵/۰۱/۲۸', iv:46.2, delta:0.48, price:812, change:3.2, volume:14200, oi:38500, chip:'high-iv' },
+    { symbol:'ط-خودرو-۶۴۰۰-بهمن', base:'خودرو', type:'فروش', strike:6400, expiry:'۱۴۰۵/۰۱/۲۸', iv:44.8, delta:-0.51, price:690, change:-1.8, volume:9800, oi:27200, chip:'high-iv' },
+    { symbol:'ض-فولاد-۹۰۰۰-اسفند', base:'فولاد', type:'خرید', strike:9000, expiry:'۱۴۰۵/۰۲/۲۵', iv:38.5, delta:0.55, price:1140, change:4.1, volume:22100, oi:51200, chip:'liquid' },
+    { symbol:'ط-فولاد-۹۰۰۰-اسفند', base:'فولاد', type:'فروش', strike:9000, expiry:'۱۴۰۵/۰۲/۲۵', iv:37.1, delta:-0.44, price:760, change:-0.9, volume:15400, oi:33900, chip:'liquid' },
+    { symbol:'ض-شستا-۱۸۰۰-فروردین', base:'شستا', type:'خرید', strike:1800, expiry:'۱۴۰۵/۰۱/۲۰', iv:51.4, delta:0.39, price:145, change:6.8, volume:31200, oi:64000, chip:'cheap' },
+    { symbol:'ط-شستا-۱۸۰۰-فروردین', base:'شستا', type:'فروش', strike:1800, expiry:'۱۴۰۵/۰۱/۲۰', iv:49.9, delta:-0.58, price:210, change:-2.2, volume:18900, oi:42100, chip:'cheap' },
+    { symbol:'ض-اهرم-۳۵۰۰-بهمن', base:'اهرم', type:'خرید', strike:3500, expiry:'۱۴۰۵/۰۱/۲۸', iv:42.7, delta:0.52, price:420, change:2.9, volume:26300, oi:47800, chip:'liquid' }
+  ],
+  stock: [
+    { symbol:'فولاد', name:'فولاد مبارکه', price:8640, change:2.1, volume:412000000, value:'۳٫۵ همت', flow:'+۱۲۴ میلیارد', perCapita:'+۱۸٪', chip:'big-inflow' },
+    { symbol:'خودرو', name:'ایران خودرو', price:6420, change:-0.8, volume:288000000, value:'۱٫۸ همت', flow:'-۴۵ میلیارد', perCapita:'-۹٪', chip:'neutral' },
+    { symbol:'وبملت', name:'بانک ملت', price:4120, change:1.4, volume:195000000, value:'۸۱۰ میلیارد', flow:'+۳۸ میلیارد', perCapita:'+۱۱٪', chip:'big-inflow' },
+    { symbol:'شستا', name:'سرمایه‌گذاری تأمین اجتماعی', price:1812, change:3.6, volume:520000000, value:'۹۴۰ میلیارد', flow:'+۷۶ میلیارد', perCapita:'+۲۲٪', chip:'big-inflow' },
+    { symbol:'کگل', name:'گل‌گهر', price:11250, change:-1.2, volume:96000000, value:'۱٫۱ همت', flow:'-۲۱ میلیارد', perCapita:'-۵٪', chip:'neutral' },
+    { symbol:'اهرم', name:'صندوق اهرم', price:3510, change:2.7, volume:340000000, value:'۱٫۲ همت', flow:'+۵۸ میلیارد', perCapita:'+۱۵٪', chip:'liquid' }
+  ],
+  fund: [
+    { symbol:'اهرم', name:'صندوق اهرمی اهرم', nav:3610, price:3510, discount:-2.77, change:2.7, volume:340000000, type:'اهرمی', chip:'discount' },
+    { symbol:'طلا', name:'صندوق طلای سودا', nav:18450, price:18620, discount:0.92, change:1.1, volume:88000000, type:'طلا', chip:'premium' },
+    { symbol:'درآمد', name:'صندوق درآمد ثابت', nav:1000, price:1002, discount:0.2, change:0.1, volume:12000000, type:'درآمد ثابت', chip:'stable' },
+    { symbol:'آسام', name:'صندوق سهامی آسام', nav:2210, price:2180, discount:-1.36, change:1.8, volume:45000000, type:'سهامی', chip:'discount' },
+    { symbol:'کمند', name:'صندوق کالایی کامودیتی', nav:15300, price:15410, discount:0.72, change:-0.4, volume:23000000, type:'کالایی', chip:'premium' }
+  ],
+  commodity: [
+    { symbol:'گواهی سپرده طلا ۱۸ عیار', underlying:'طلا', expiry:'۱۴۰۵/۰۳/۳۰', price:18450, change:1.3, volume:9200, oi:14800, unit:'گرم', chip:'gold' },
+    { symbol:'گواهی زعفران نگین', underlying:'زعفران', expiry:'۱۴۰۵/۰۲/۱۵', price:118500, change:-1.7, volume:4200, oi:7100, unit:'گرم', chip:'saffron' },
+    { symbol:'قرارداد آتی مس', underlying:'مس', expiry:'۱۴۰۵/۰۲/۲۵', price:74200, change:2.4, volume:6800, oi:11200, unit:'کیلوگرم', chip:'metal' },
+    { symbol:'گواهی صندوق طلای کالایی', underlying:'طلا', expiry:'—', price:15280, change:0.9, volume:15400, oi:22000, unit:'واحد', chip:'gold' },
+    { symbol:'آتی آلومینیوم', underlying:'آلومینیوم', expiry:'۱۴۰۵/۰۲/۲۵', price:48900, change:-0.6, volume:5100, oi:8900, unit:'کیلومتر', chip:'metal' }
+  ]
+};
+
+const COLUMNS = {
+  option: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'قرارداد آپشن', sortable:true },
+    { key:'base', label:'دارایی پایه', sortable:true },
+    { key:'type', label:'نوع', sortable:true },
+    { key:'strike', label:'قیمت اعمال', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'expiry', label:'سررسید', sortable:true },
+    { key:'iv', label:'IV', sortable:true, fmt:v=>v.toFixed(1)+'٪' },
+    { key:'delta', label:'Delta', sortable:true, fmt:v=>v.toFixed(2) },
+    { key:'price', label:'آخرین قیمت', sortable:true, fmt:v=>v.toLocaleString('fa-IR')+' ریال' },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'oi', label:'موقعیت باز', sortable:true, fmt:v=>v.toLocaleString('fa-IR') }
+  ],
+  stock: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'نماد', sortable:true },
+    { key:'name', label:'شرکت', sortable:true },
+    { key:'price', label:'آخرین قیمت', sortable:true, fmt:v=>v.toLocaleString('fa-IR')+' ریال' },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'value', label:'ارزش معاملات', sortable:true },
+    { key:'flow', label:'جریان پول', sortable:true },
+    { key:'perCapita', label:'سرانه خرید', sortable:true }
+  ],
+  fund: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'نماد', sortable:true },
+    { key:'name', label:'نام صندوق', sortable:true },
+    { key:'type', label:'نوع', sortable:true },
+    { key:'nav', label:'NAV', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'price', label:'قیمت بازار', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'discount', label:'حباب/تخفیف', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') }
+  ],
+  commodity: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'نماد / گواهی', sortable:true },
+    { key:'underlying', label:'دارایی پایه', sortable:true },
+    { key:'unit', label:'واحد', sortable:true },
+    { key:'expiry', label:'سررسید', sortable:true },
+    { key:'price', label:'قیمت', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'oi', label:'موقعیت باز', sortable:true, fmt:v=>v.toLocaleString('fa-IR') }
+  ]
+};
+
+const CHIPS = {
+  option: [
+    { key:'all', label:'همه' },
+    { key:'high-iv', label:'IV بالا' },
+    { key:'liquid', label:'پرنقدشونده' },
+    { key:'cheap', label:'ارزان‌تر از تئوریک' }
+  ],
+  stock: [
+    { key:'all', label:'همه' },
+    { key:'big-inflow', label:'ورود پول درشت' },
+    { key:'liquid', label:'پرگردش' },
+    { key:'neutral', label:'خنثی' }
+  ],
+  fund: [
+    { key:'all', label:'همه' },
+    { key:'discount', label:'با تخفیف' },
+    { key:'premium', label:'حباب مثبت' },
+    { key:'stable', label:'درآمد ثابت' }
+  ],
+  commodity: [
+    { key:'all', label:'همه' },
+    { key:'gold', label:'طلا' },
+    { key:'metal', label:'فلزات پایه' },
+    { key:'saffron', label:'زعفران' }
+  ]
+};
+
+const MARKET_LABEL = { option:'آپشن', stock:'سهام', fund:'صندوق', commodity:'بورس کالا' };
+
+const state = {
+  market: 'option',
+  query: '',
+  chip: 'all',
+  sortKey: null,
+  sortDir: 'desc',
+  watchlist: new Set(),
+  alertsList: [],
+  onlyWatch: false,
+  rules: [],        // [{key, op, value}]
+  ruleLogic: 'AND',
+  activeFilterId: null,
+  savedFilters: [],
+  builderRules: [],
+  drawer: { open:false, market:null, symbol:null, tf:'24H' }
+};
+
+const $ = id => document.getElementById(id);
+const fmtChange = v => (v > 0 ? '+' : '') + Number(v).toFixed(2) + '٪';
+
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+function seedFrom(str){
+  let h = 2166136261;
+  for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* بارگذاری واچ‌لیست، هشدارها و فیلترهای ذخیره‌شده */
+async function loadWatchlist(){
+  const localKey = 'sooda_watchlist_' + clientId;
+  try {
+    if (supabase) {
+      const { data, error } = await supabase.from('watchlist_items').select('market,symbol').eq('client_id', clientId);
+      if (!error && data) data.forEach(r => state.watchlist.add(r.market + ':' + r.symbol));
+    }
+  } catch(e) {}
+  if (state.watchlist.size === 0) {
+    try { JSON.parse(localStorage.getItem(localKey) || '[]').forEach(k => state.watchlist.add(k)); } catch(e) {}
+  }
+  updateKpis();
+}
+
+async function loadAlerts(){
+  const localKey = 'sooda_alerts_' + clientId;
+  try {
+    if (supabase) {
+      const { data, error } = await supabase.from('alerts').select('*').eq('client_id', clientId).eq('active', true);
+      if (!error && data) state.alertsList = data;
+    }
+  } catch(e) {}
+  if (!state.alertsList.length) {
+    try { state.alertsList = JSON.parse(localStorage.getItem(localKey) || '[]'); } catch(e) {}
+  }
+}
+
+async function loadSavedFilters(){
+  const localKey = 'sooda_saved_filters_' + clientId;
+  state.savedFilters = [];
+  try {
+    if (supabase) {
+      const { data, error } = await supabase.from('saved_filters').select('*').eq('client_id', clientId).order('created_at', {ascending:false});
+      if (!error && data && data.length) state.savedFilters = data;
+    }
+  } catch(e) {}
+  if (!state.savedFilters.length) {
+    try { state.savedFilters = JSON.parse(localStorage.getItem(localKey) || '[]'); } catch(e) {}
+  }
+  renderSavedFilters();
+}
+
+async function toggleWatch(market, symbol){
+  const key = market + ':' + symbol;
+  const isOn = state.watchlist.has(key);
+  if (isOn) state.watchlist.delete(key); else state.watchlist.add(key);
+
+  try { localStorage.setItem('sooda_watchlist_' + clientId, JSON.stringify([...state.watchlist])); } catch(e) {}
+
+  if (supabase) {
+    try {
+      if (isOn) await supabase.from('watchlist_items').delete().eq('client_id', clientId).eq('market', market).eq('symbol', symbol);
+      else await supabase.from('watchlist_items').insert({ client_id: clientId, market, symbol });
+    } catch(e) {}
+  }
+  renderTable();
+  updateKpis();
+  if (state.drawer.open && state.drawer.market === market && state.drawer.symbol === symbol) {
+    $('drawerStar').classList.toggle('on', !isOn);
+  }
+  showToast(isOn ? 'از واچ‌لیست حذف شد' : 'به واچ‌لیست اضافه شد');
+}
+
+/* ارزیابی شرط‌های فیلترساز */
+function getNumericValue(row, key){
+  const v = row[key];
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') {
+    const cleaned = v.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                     .replace(/[٬,]/g, '')
+                     .replace(/[^\d.-]/g, '');
+    const n = parseFloat(cleaned);
+    return isNaN(n) ? null : n;
+  }
+  return null;
+}
+
+function matchesRules(row, rules, logic){
+  if (!rules || !rules.length) return true;
+  const checks = rules.map(r => {
+    if (!r.key) return true;
+    const val = row[r.key];
+    const num = getNumericValue(row, r.key);
+    const target = String(r.value ?? '').trim();
+    const op = r.op || '>';
+    if (op === 'contains') return String(val ?? '').includes(target);
+    if (op === 'equals') return String(val ?? '') === target || (num !== null && num === parseFloat(target));
+    const tnum = parseFloat(target.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+    if (num === null || isNaN(tnum)) return true;
+    if (op === '>') return num > tnum;
+    if (op === '>=') return num >= tnum;
+    if (op === '<') return num < tnum;
+    if (op === '<=') return num <= tnum;
+    return true;
+  });
+  return logic === 'OR' ? checks.some(Boolean) : checks.every(Boolean);
+}
+
+/* فیلتر و مرتب‌سازی */
+function getFiltered(){
+  let rows = [...(DATA[state.market] || [])];
+  if (state.chip !== 'all') rows = rows.filter(r => r.chip === state.chip);
+  if (state.onlyWatch) rows = rows.filter(r => state.watchlist.has(state.market + ':' + r.symbol));
+  if (state.rules.length) rows = rows.filter(r => matchesRules(r, state.rules, state.ruleLogic));
+  if (state.query.trim()) {
+    const q = state.query.trim().toLowerCase();
+    rows = rows.filter(r => Object.values(r).join(' ').toLowerCase().includes(q));
+  }
+  if (state.sortKey) {
+    const k = state.sortKey;
+    rows.sort((a,b) => {
+      const va = a[k], vb = b[k];
+      if (typeof va === 'number' && typeof vb === 'number') return state.sortDir === 'asc' ? va - vb : vb - va;
+      return state.sortDir === 'asc'
+        ? String(va).localeCompare(String(vb), 'fa')
+        : String(vb).localeCompare(String(va), 'fa');
+    });
+  }
+  return rows;
+}
+
+function updateKpis(){
+  const rows = getFiltered();
+  $('kpiCount').textContent = rows.length.toLocaleString('fa-IR');
+  const avg = rows.length ? rows.reduce((s,r)=>s + (r.change || 0), 0) / rows.length : 0;
+  const el = $('kpiAvg');
+  el.textContent = (avg>0?'+':'') + avg.toFixed(2) + '٪';
+  el.className = avg >= 0 ? 'pos' : 'neg';
+  $('kpiWatch').textContent = [...state.watchlist].filter(k=>k.startsWith(state.market+':')).length.toLocaleString('fa-IR');
+}
+
+function renderChips(){
+  const box = $('chipFilters');
+  box.innerHTML = '';
+  (CHIPS[state.market] || []).forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state.chip === c.key ? ' active' : '');
+    b.textContent = c.label;
+    b.onclick = () => { state.chip = c.key; renderChips(); renderTable(); updateKpis(); };
+    box.appendChild(b);
+  });
+  $('watchOnlyBtn').classList.toggle('active', state.onlyWatch);
+}
+
+function renderSavedFilters(){
+  const row = $('savedFiltersRow');
+  const list = state.savedFilters.filter(f => f.market === state.market);
+  if (!list.length) { row.style.display = 'none'; return; }
+  row.style.display = 'flex';
+  row.innerHTML = `<span style="font-size:.76rem;font-weight:700;color:var(--ink-soft)">فیلترهای ذخیره‌شده:</span>` +
+    list.map(f => {
+      const active = state.activeFilterId && String(state.activeFilterId) === String(f.id);
+      const rules = Array.isArray(f.rules) ? f.rules : (typeof f.rules === 'string' ? JSON.parse(f.rules) : []);
+      return `<span class="saved-chip ${active?'active':''}" data-id="${f.id}">
+        <span class="name">${f.name}</span>
+        <button class="del" data-del="${f.id}" title="حذف">✕</button>
+      </span>`;
+    }).join('');
+
+  row.querySelectorAll('.saved-chip').forEach(chip => {
+    const id = chip.dataset.id;
+    chip.onclick = (e) => {
+      if (e.target.classList.contains('del')) return;
+      const f = state.savedFilters.find(x => String(x.id) === String(id));
+      if (!f) return;
+      state.ruleLogic = f.logic || 'AND';
+      state.rules = Array.isArray(f.rules) ? f.rules : JSON.parse(f.rules || '[]');
+      state.activeFilterId = f.id;
+      renderSavedFilters();
+      renderTable();
+      updateKpis();
+      showToast(`فیلتر «${f.name}» اعمال شد`);
+    };
+    const delBtn = chip.querySelector('.del');
+    if (delBtn) {
+      delBtn.onclick = async (e) => {
+        e.stopPropagation();
+        await deleteSavedFilter(id);
+      };
+    }
+  });
+}
+
+async function deleteSavedFilter(id){
+  state.savedFilters = state.savedFilters.filter(f => String(f.id) !== String(id));
+  if (state.activeFilterId && String(state.activeFilterId) === String(id)) {
+    state.activeFilterId = null;
+    state.rules = [];
+  }
+  try { localStorage.setItem('sooda_saved_filters_' + clientId, JSON.stringify(state.savedFilters)); } catch(e) {}
+  if (supabase) {
+    try { await supabase.from('saved_filters').delete().eq('id', id).eq('client_id', clientId); } catch(e) {}
+  }
+  renderSavedFilters();
+  renderTable();
+  updateKpis();
+  showToast('فیلتر ذخیره‌شده حذف شد');
+}
+
+function renderHead(){
+  const thead = $('tableHead');
+  const cols = COLUMNS[state.market] || [];
+  thead.innerHTML = '<tr>' + cols.map(c => {
+    const arrow = state.sortKey === c.key ? (state.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+    return `<th data-key="${c.key}">${c.label}${arrow}</th>`;
+  }).join('') + '</tr>';
+
+  thead.querySelectorAll('th').forEach(th => {
+    const key = th.dataset.key;
+    const col = cols.find(c=>c.key===key);
+    if (!col || !col.sortable) return;
+    th.onclick = () => {
+      if (state.sortKey === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      else { state.sortKey = key; state.sortDir = 'desc'; }
+      renderHead(); renderTable();
+    };
+  });
+}
+
+function renderTable(){
+  const cols = COLUMNS[state.market] || [];
+  const rows = getFiltered();
+  const tbody = $('tableBody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="${cols.length}"><div class="empty">موردی با این فیلتر پیدا نشد.</div></td></tr>`;
+    updateKpis();
+    return;
+  }
+
+  tbody.innerHTML = rows.map(r => {
+    const isWatched = state.watchlist.has(state.market + ':' + r.symbol);
+    const tds = cols.map(c => {
+      if (c.key === 'star') {
+        return `<td><button class="star-btn ${isWatched?'on':''}" data-sym="${r.symbol}" title="افزودن به واچ‌لیست">★</button></td>`;
+      }
+      let val = r[c.key];
+      if (c.fmt) val = c.fmt(val);
+      if (c.key === 'change' || c.key === 'discount') {
+        const num = Number(r[c.key]);
+        val = `<span class="${num>=0?'pos':'neg'}">${val}</span>`;
+      }
+      if (c.key === 'symbol') val = `<span class="sym">${r.symbol}</span>`;
+      if (c.key === 'type') val = `<span class="pill ${r.type==='خرید'?'pill-buy':'pill-sell'}">${r.type}</span>`;
+      return `<td>${val}</td>`;
+    }).join('');
+    return `<tr data-sym="${r.symbol}">${tds}</tr>`;
+  }).join('');
+
+  tbody.querySelectorAll('.star-btn').forEach(btn => {
+    btn.onclick = (e) => { e.stopPropagation(); toggleWatch(state.market, btn.dataset.sym); };
+  });
+
+  tbody.querySelectorAll('tr[data-sym]').forEach(tr => {
+    tr.onclick = () => openDrawer(state.market, tr.dataset.sym);
+  });
+
+  updateKpis();
+}
+
+/* ====== فیلترساز بصری ====== */
+function availableFilterFields(){
+  const cols = COLUMNS[state.market] || [];
+  return cols.filter(c => c.key !== 'star');
+}
+
+function addBuilderRow(rule = {}){
+  const fields = availableFilterFields();
+  const row = { key: rule.key || fields[0]?.key || 'price', op: rule.op || '>', value: rule.value ?? '' };
+  state.builderRules.push(row);
+  renderBuilderRows();
+}
+
+function renderBuilderRows(){
+  const box = $('builderRows');
+  const fields = availableFilterFields();
+  if (!state.builderRules.length) {
+    box.innerHTML = `<div style="font-size:.82rem;color:var(--ink-soft);margin-bottom:10px;">هنوز شرطی اضافه نشده؛ روی «افزودن شرط» بزن.</div>`;
+    return;
+  }
+
+  box.innerHTML = state.builderRules.map((r, idx) => {
+    const fieldOpts = fields.map(f => `<option value="${f.key}" ${f.key===r.key?'selected':''}>${f.label}</option>`).join('');
+    const ops = [
+      ['>', 'بزرگ‌تر از'], ['>=', 'بزرگ‌تر یا مساوی'],
+      ['<', 'کوچک‌تر از'], ['<=', 'کوچک‌تر یا مساوی'],
+      ['equals', 'برابر'], ['contains', 'شامل متن']
+    ].map(([v,l]) => `<option value="${v}" ${v===r.op?'selected':''}>${l}</option>`).join('');
+    return `<div class="builder-row" data-idx="${idx}">
+      <select class="b-key">${fieldOpts}</select>
+      <select class="b-op">${ops}</select>
+      <input class="b-val" type="text" value="${String(r.value ?? '').replace(/"/g,'&quot;')}" placeholder="مقدار...">
+      <button type="button" class="rm" data-rm="${idx}" title="حذف شرط">✕</button>
+    </div>`;
+  }).join('');
+
+  box.querySelectorAll('.builder-row').forEach(rowEl => {
+    const idx = Number(rowEl.dataset.idx);
+    rowEl.querySelector('.b-key').onchange = e => { state.builderRules[idx].key = e.target.value; };
+    rowEl.querySelector('.b-op').onchange = e => { state.builderRules[idx].op = e.target.value; };
+    rowEl.querySelector('.b-val').oninput = e => { state.builderRules[idx].value = e.target.value; };
+    rowEl.querySelector('.rm').onclick = () => {
+      state.builderRules.splice(idx, 1);
+      renderBuilderRows();
+    };
+  });
+}
+
+function openBuilder(){
+  const fields = availableFilterFields();
+  state.builderRules = state.rules.length
+    ? state.rules.map(r => ({...r}))
+    : [{ key: fields[0]?.key || 'price', op: '>', value: '' }];
+  $('builderLogic').value = state.ruleLogic;
+  $('savedFilterName').value = '';
+  renderBuilderRows();
+  $('builderModal').classList.add('open');
+}
+
+function closeBuilder(){
+  $('builderModal').classList.remove('open');
+}
+
+function applyBuilderRules(){
+  state.ruleLogic = $('builderLogic').value;
+  state.rules = state.builderRules
+    .filter(r => r.key && String(r.value ?? '').trim() !== '')
+    .map(r => ({ key:r.key, op:r.op, value:r.value }));
+  state.activeFilterId = null;
+  closeBuilder();
+  renderTable();
+  updateKpis();
+  showToast(state.rules.length ? `${state.rules.length.toLocaleString('fa-IR')} شرط اعمال شد` : 'فیلتر پاک شد');
+}
+
+async function saveCurrentFilter(){
+  const name = ($('savedFilterName').value || '').trim();
+  if (!name) { showToast('یک نام برای فیلتر بنویس'); return; }
+  const logic = $('builderLogic').value;
+  const rules = state.builderRules
+    .filter(r => r.key && String(r.value ?? '').trim() !== '')
+    .map(r => ({ key:r.key, op:r.op, value:r.value }));
+
+  const item = {
+    id: 'local-' + Date.now(),
+    client_id: clientId,
+    name, market: state.market, logic, rules, created_at: new Date().toISOString()
+  };
+
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.from('saved_filters').insert({
+        client_id: clientId, name, market: state.market, logic, rules
+      }).select();
+      if (!error && data && data[0]) item.id = data[0].id;
+    } catch(e) {}
+  }
+
+  state.savedFilters.unshift(item);
+  try { localStorage.setItem('sooda_saved_filters_' + clientId, JSON.stringify(state.savedFilters)); } catch(e) {}
+
+  state.ruleLogic = logic;
+  state.rules = rules;
+  state.activeFilterId = item.id;
+  closeBuilder();
+  renderSavedFilters();
+  renderTable();
+  updateKpis();
+  showToast(`فیلتر «${name}» ذخیره و اعمال شد`);
+}
+
+/* ====== کشوی جزئیات (Drawer) ====== */
+function findRow(market, symbol){
+  return (DATA[market] || []).find(r => r.symbol === symbol) || null;
+}
+
+function openDrawer(market, symbol){
+  const row = findRow(market, symbol);
+  if (!row) return;
+  state.drawer = { open:true, market, symbol, tf: state.drawer.tf || '24H' };
+
+  $('drawerSym').textContent = row.symbol;
+  const subParts = [MARKET_LABEL[market]];
+  if (row.base) subParts.push('دارایی پایه: ' + row.base);
+  if (row.name) subParts.push(row.name);
+  if (row.underlying) subParts.push('پایه: ' + row.underlying);
+  $('drawerSub').textContent = subParts.join(' • ');
+
+  $('drawerPrice').textContent = Number(row.price).toLocaleString('fa-IR') + (market === 'stock' ? ' ریال' : '');
+  const chEl = $('drawerChange');
+  chEl.textContent = fmtChange(row.change);
+  chEl.className = row.change >= 0 ? 'pos' : 'neg';
+
+  const isWatched = state.watchlist.has(market + ':' + symbol);
+  $('drawerStar').classList.toggle('on', isWatched);
+
+  renderDrawerChart();
+  renderDrawerMetrics(row, market);
+  renderTabloKhani(row, market);
+  renderChain(row, market);
+  renderAlertsSection(symbol, market);
+
+  $('drawerBackdrop').classList.add('open');
+  $('drawer').classList.add('open');
+  $('drawer').setAttribute('aria-hidden', 'false');
+}
+
+function closeDrawer(){
+  state.drawer.open = false;
+  $('drawerBackdrop').classList.remove('open');
+  $('drawer').classList.remove('open');
+  $('drawer').setAttribute('aria-hidden', 'true');
+}
+
+function renderDrawerChart(){
+  const { market, symbol, tf } = state.drawer;
+  const row = findRow(market, symbol);
+  if (!row) return;
+
+  const wrap = $('drawerChartWrap');
+  const basePrice = Number(row.price) || 1000;
+  const seed = seedFrom(symbol + tf);
+  const rand = mulberry32(seed);
+
+  const countMap = { '1H': 18, '24H': 24, '1W': 20 };
+  const n = countMap[tf] || 24;
+  const volMap = { '1H': 0.008, '24H': 0.018, '1W': 0.04 };
+  const volAmp = volMap[tf] || 0.018;
+  const drift = (row.change || 0) * 0.0025;
+
+  let price = basePrice * (1 - drift * n * 0.4);
+  const candles = [];
+  for (let i=0;i<n;i++){
+    const open = price;
+    const move = (rand() - 0.5) * 2 * volAmp + drift;
+    const close = Math.max(basePrice * 0.4, open * (1 + move));
+    const high = Math.max(open, close) * (1 + rand() * volAmp * 0.6);
+    const low = Math.min(open, close) * (1 - rand() * volAmp * 0.6);
+    const vol = Math.round((0.4 + rand()) * (row.volume ? Math.min(row.volume, 50000000) / n : 1000));
+    candles.push({ open, high, low, close, vol });
+    price = close;
+  }
+
+  const W = 540, H = 220, padTop = 14, padBottom = 46, padX = 10;
+  const plotH = H - padTop - padBottom;
+  let minP = Math.min(...candles.map(c=>c.low));
+  let maxP = Math.max(...candles.map(c=>c.high));
+  if (maxP === minP) maxP = minP * 1.01;
+  const range = maxP - minP;
+
+  const y = p => padTop + (1 - (p - minP) / range) * plotH;
+  const stepX = (W - padX * 2) / n;
+  const bodyW = Math.max(4, Math.min(12, stepX * 0.55));
+  const maxVol = Math.max(...candles.map(c=>c.vol), 1);
+
+  let grid = '';
+  for (let g=0; g<=3; g++){
+    const gy = padTop + (plotH / 3) * g;
+    grid += `<line x1="${padX}" y1="${gy}" x2="${W-padX}" y2="${gy}" stroke="rgba(20,48,77,0.12)" stroke-width="1" stroke-dasharray="3 4"/>`;
+  }
+
+  let svgCandles = '';
+  let svgVol = '';
+  candles.forEach((c, i) => {
+    const cx = padX + stepX * i + stepX / 2;
+    const isUp = c.close >= c.open;
+    const col = isUp ? '#14b8a6' : '#1e3a5f';
+    const fill = isUp ? '#2dd4bf' : '#1b365d';
+    const yH = y(c.high), yL = y(c.low), yO = y(c.open), yC = y(c.close);
+    const top = Math.min(yO, yC);
+    const h = Math.max(1.5, Math.abs(yC - yO));
+
+    svgCandles += `<line x1="${cx}" y1="${yH}" x2="${cx}" y2="${yL}" stroke="${col}" stroke-width="1.8" stroke-linecap="round"/>`;
+    svgCandles += `<rect x="${cx - bodyW/2}" y="${top}" width="${bodyW}" height="${h}" rx="2" fill="${fill}"/>`;
+
+    const vh = Math.max(2, (c.vol / maxVol) * 28);
+    const vy = H - 8 - vh;
+    svgVol += `<rect x="${cx - bodyW/2}" y="${vy}" width="${bodyW}" height="${vh}" rx="1.5" fill="${isUp ? '#14b8a6' : '#1e3a5f'}" opacity="0.35"/>`;
+  });
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      ${grid}
+      ${svgVol}
+      ${svgCandles}
+      <text x="${padX}" y="${H - 12}" font-size="10" fill="#425e78">کف: ${minP.toLocaleString('fa-IR',{maximumFractionDigits:1})}</text>
+      <text x="${W - padX}" y="${H - 12}" text-anchor="end" font-size="10" fill="#425e78">سقف: ${maxP.toLocaleString('fa-IR',{maximumFractionDigits:1})}</text>
+    </svg>
+  `;
+}
+
+function renderDrawerMetrics(row, market){
+  const box = $('drawerMetrics');
+  const items = [];
+  const seed = seedFrom(row.symbol + market);
+  const rand = mulberry32(seed);
+  const buyerPct = Math.round(Math.min(82, Math.max(28, 52 + (row.change || 0) * 4 + (rand()*10 - 5))));
+
+  if (market === 'option'){
+    const gamma = (0.06 + rand() * 0.05).toFixed(3);
+    const theta = (-0.015 - rand() * 0.02).toFixed(3);
+    const vega = (0.11 + rand() * 0.08).toFixed(3);
+    items.push(['قیمت اعمال', row.strike.toLocaleString('fa-IR')]);
+    items.push(['سررسید', row.expiry]);
+    items.push(['IV', row.iv.toFixed(1) + '٪']);
+    items.push(['Delta', row.delta.toFixed(2)]);
+    items.push(['Gamma', gamma]);
+    items.push(['Theta', theta]);
+    items.push(['Vega', vega]);
+    items.push(['حجم', row.volume.toLocaleString('fa-IR')]);
+    items.push(['موقعیت باز (OI)', row.oi.toLocaleString('fa-IR')]);
+  } else if (market === 'stock'){
+    items.push(['ارزش معاملات', row.value]);
+    items.push(['جریان پول حقیقی', row.flow]);
+    items.push(['سرانه خرید', row.perCapita]);
+    items.push(['حجم', row.volume.toLocaleString('fa-IR')]);
+    items.push(['قدرت خریدار', buyerPct + '٪']);
+    items.push(['P/E (نمونه)', (5 + rand() * 8).toFixed(1)]);
+    items.push(['EPS (نمونه)', Math.round(row.price * 0.14).toLocaleString('fa-IR')]);
+    items.push(['سقف روز', Math.round(row.price * 1.03).toLocaleString('fa-IR')]);
+    items.push(['کف روز', Math.round(row.price * 0.97).toLocaleString('fa-IR')]);
+  } else if (market === 'fund'){
+    items.push(['NAV', row.nav.toLocaleString('fa-IR')]);
+    items.push(['حباب/تخفیف', fmtChange(row.discount)]);
+    items.push(['نوع صندوق', row.type]);
+    items.push(['حجم', row.volume.toLocaleString('fa-IR')]);
+    items.push(['قدرت خریدار', buyerPct + '٪']);
+    items.push(['ارزش تقریبی', (row.volume * row.price / 1e9).toFixed(1) + ' میلیارد']);
+  } else {
+    items.push(['دارایی پایه', row.underlying]);
+    items.push(['واحد', row.unit]);
+    items.push(['سررسید', row.expiry]);
+    items.push(['حجم', row.volume.toLocaleString('fa-IR')]);
+    items.push(['موقعیت باز', row.oi.toLocaleString('fa-IR')]);
+    items.push(['قدرت خریدار', buyerPct + '٪']);
+    items.push(['ارزش قرارداد', Math.round(row.price * 1000).toLocaleString('fa-IR')]);
+  }
+
+  box.innerHTML = items.map(([k,v]) => `<div class="metric-box"><small>${k}</small><b>${v}</b></div>`).join('');
+}
+
+function renderTabloKhani(row, market){
+  const seed = seedFrom(row.symbol + 'flow' + market);
+  const rand = mulberry32(seed);
+  const buyerPct = Math.round(Math.min(82, Math.max(28, 52 + (row.change || 0) * 4 + (rand()*10 - 5))));
+  const sellerPct = 100 - buyerPct;
+
+  $('powerBuy').style.width = buyerPct + '%';
+  $('powerSell').style.width = sellerPct + '%';
+  $('powerBuyLabel').textContent = 'خریدار ' + buyerPct.toLocaleString('fa-IR') + '٪';
+  $('powerSellLabel').textContent = 'فروشنده ' + sellerPct.toLocaleString('fa-IR') + '٪';
+
+  const price = Number(row.price) || 1000;
+  const baseVol = 12000 + Math.round(rand() * 80000);
+  const asks = [1,2,3].map(i => ({
+    label: 'فروش ' + i,
+    price: Math.round(price * (1 + i * 0.003)),
+    qty: Math.round(baseVol * (1 - i * 0.18) * (0.7 + rand()*0.6))
+  }));
+  const bids = [1,2,3].map(i => ({
+    label: 'خرید ' + i,
+    price: Math.round(price * (1 - i * 0.003)),
+    qty: Math.round(baseVol * (1 - i * 0.15) * (0.7 + rand()*0.6))
+  }));
+  const maxQ = Math.max(...asks.map(a=>a.qty), ...bids.map(b=>b.qty), 1);
+
+  let html = '';
+  asks.reverse().forEach(a => {
+    html += `<div class="orderbook-row">
+      <span class="ob-side neg">${a.label}</span>
+      <div class="ob-bar-wrap"><div class="ob-bar" style="width:${(a.qty/maxQ*100).toFixed(0)}%;background:rgba(220,38,38,.55)"></div></div>
+      <span class="ob-price">${a.price.toLocaleString('fa-IR')} • ${a.qty.toLocaleString('fa-IR')}</span>
+    </div>`;
+  });
+  bids.forEach(b => {
+    html += `<div class="orderbook-row">
+      <span class="ob-side pos">${b.label}</span>
+      <div class="ob-bar-wrap"><div class="ob-bar" style="width:${(b.qty/maxQ*100).toFixed(0)}%;background:rgba(20,184,166,.6)"></div></div>
+      <span class="ob-price">${b.price.toLocaleString('fa-IR')} • ${b.qty.toLocaleString('fa-IR')}</span>
+    </div>`;
+  });
+  $('orderbookBox').innerHTML = html;
+}
+
+function makeSyntheticChain(row){
+  const price = Number(row.price) || 1000;
+  const strikes = [0.95, 1.0, 1.05, 1.1].map(m => Math.round(price * m / 10) * 10 || 1000);
+  const seed = seedFrom(row.symbol + 'chain');
+  const rand = mulberry32(seed);
+  const out = [];
+  strikes.forEach((st, idx) => {
+    const callPrem = Math.max(10, Math.round((price - st * 0.96) + price * (0.03 + idx * 0.012) + rand()*15));
+    const putPrem = Math.max(10, Math.round((st * 0.96 - price) + price * (0.025 + idx * 0.01) + rand()*12));
+    out.push({
+      symbol: `ض-${row.symbol}-${st}-نمونه`, base: row.symbol, type: 'خرید',
+      strike: st, iv: +(35 + rand() * 18).toFixed(1), delta: +(0.35 + rand() * 0.3).toFixed(2),
+      price: callPrem, change: +((rand()*8) - 3).toFixed(2), synthetic: true
+    });
+    out.push({
+      symbol: `ط-${row.symbol}-${st}-نمونه`, base: row.symbol, type: 'فروش',
+      strike: st, iv: +(34 + rand() * 17).toFixed(1), delta: -(0.32 + rand() * 0.3).toFixed(2),
+      price: putPrem, change: +((rand()*8) - 4).toFixed(2), synthetic: true
+    });
+  });
+  return out;
+}
+
+function renderChain(row, market){
+  const table = $('chainTable');
+  const title = $('chainTitle');
+  let chain = [];
+
+  if (market === 'option'){
+    title.textContent = `قراردادهای هم‌پایه (${row.base})`;
+    chain = DATA.option.filter(o => o.base === row.base);
+  } else {
+    title.textContent = `زنجیره آپشن‌های مرتبط (${row.symbol})`;
+    chain = DATA.option.filter(o => o.base === row.symbol);
+    if (!chain.length) chain = makeSyntheticChain(row);
+  }
+
+  if (!chain.length){
+    table.innerHTML = `<tr><td style="color:var(--ink-soft)">قرارداد آپشنی یافت نشد.</td></tr>`;
+    return;
+  }
+
+  table.innerHTML = `
+    <thead>
+      <tr><th>قرارداد</th><th>نوع</th><th>اعمال</th><th>IV</th><th>Delta</th><th>قیمت</th><th>تغییر</th></tr>
+    </thead>
+    <tbody>
+      ${chain.map(o => {
+        const isCur = market === 'option' && o.symbol === row.symbol;
+        return `<tr data-opt="${o.symbol}" class="${isCur?'current':''}">
+          <td>${o.symbol}</td>
+          <td><span class="pill ${o.type==='خرید'?'pill-buy':'pill-sell'}">${o.type}</span></td>
+          <td>${o.strike.toLocaleString('fa-IR')}</td>
+          <td>${o.iv.toFixed(1)}٪</td>
+          <td>${o.delta.toFixed(2)}</td>
+          <td>${o.price.toLocaleString('fa-IR')}</td>
+          <td class="${o.change>=0?'pos':'neg'}">${fmtChange(o.change)}</td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  `;
+
+  table.querySelectorAll('tbody tr[data-opt]').forEach(tr => {
+    tr.onclick = () => {
+      const sym = tr.dataset.opt;
+      const real = DATA.option.find(o => o.symbol === sym);
+      if (real){
+        switchMarket('option');
+        openDrawer('option', real.symbol);
+      } else {
+        showToast('این قرارداد نمونه ساختاری است؛ پس از اتصال API بازار واقعی می‌شود');
+      }
+    };
+  });
+}
+
+async function saveAlert(market, symbol, condition, threshold){
+  const item = {
+    client_id: clientId, market, symbol, condition, threshold: Number(threshold), active: true, created_at: new Date().toISOString()
+  };
+  state.alertsList.push(item);
+  try { localStorage.setItem('sooda_alerts_' + clientId, JSON.stringify(state.alertsList)); } catch(e) {}
+
+  if (supabase){
+    try {
+      const { data } = await supabase.from('alerts').insert({
+        client_id: clientId, market, symbol, condition, threshold: Number(threshold), active: true
+      }).select();
+      if (data && data[0]) {
+        item.id = data[0].id;
+        try { localStorage.setItem('sooda_alerts_' + clientId, JSON.stringify(state.alertsList)); } catch(e) {}
+      }
+    } catch(e) {}
+  }
+}
+
+async function deleteAlert(idx, alertObj){
+  state.alertsList.splice(idx, 1);
+  try { localStorage.setItem('sooda_alerts_' + clientId, JSON.stringify(state.alertsList)); } catch(e) {}
+  if (supabase && alertObj && alertObj.id){
+    try { await supabase.from('alerts').delete().eq('id', alertObj.id); } catch(e) {}
+  }
+  if (state.drawer.open) renderAlertsSection(state.drawer.symbol, state.drawer.market);
+}
+
+function renderAlertsSection(symbol, market){
+  const box = $('alertList');
+  const list = state.alertsList
+    .map((a, idx) => ({...a, _idx: idx}))
+    .filter(a => a.symbol === symbol && a.market === market && a.active !== false);
+
+  if (!list.length){
+    box.innerHTML = `<div style="font-size:.78rem;color:var(--ink-soft)">هنوز هشداری برای این نماد ثبت نشده است.</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(a => `
+    <div class="alert-item">
+      <span>${a.condition === 'above' ? 'بالاتر از' : 'پایین‌تر از'} ${Number(a.threshold).toLocaleString('fa-IR')}</span>
+      <button class="alert-del" data-idx="${a._idx}" title="حذف">✕</button>
+    </div>
+  `).join('');
+
+  box.querySelectorAll('.alert-del').forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.idx);
+      const obj = state.alertsList[idx];
+      deleteAlert(idx, obj);
+    };
+  });
+}
+
+function switchMarket(market){
+  state.market = market;
+  state.chip = 'all';
+  state.sortKey = null;
+  state.onlyWatch = false;
+  state.rules = [];
+  state.activeFilterId = null;
+  document.querySelectorAll('#marketTabs .tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.market === market);
+  });
+  renderChips(); renderSavedFilters(); renderHead(); renderTable(); updateKpis();
+}
+
+/* رویدادها */
+$('marketTabs').querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => switchMarket(btn.dataset.market);
+});
+
+$('searchInput').oninput = (e) => { state.query = e.target.value; renderTable(); };
+
+$('resetFilters').onclick = () => {
+  state.query = '';
+  $('searchInput').value = '';
+  state.chip = 'all';
+  state.sortKey = null;
+  state.onlyWatch = false;
+  state.rules = [];
+  state.activeFilterId = null;
+  renderChips(); renderSavedFilters(); renderHead(); renderTable(); updateKpis();
+};
+
+$('watchOnlyBtn').onclick = () => {
+  state.onlyWatch = !state.onlyWatch;
+  $('watchOnlyBtn').classList.toggle('active', state.onlyWatch);
+  renderTable();
+  updateKpis();
+};
+
+$('openBuilderBtn').onclick = openBuilder;
+$('builderClose').onclick = closeBuilder;
+$('builderModal').onclick = (e) => { if (e.target === $('builderModal')) closeBuilder(); };
+$('addRuleBtn').onclick = () => addBuilderRow();
+$('applyRulesBtn').onclick = applyBuilderRules;
+$('saveFilterBtn').onclick = saveCurrentFilter;
+$('clearRulesBtn').onclick = () => { state.builderRules = []; renderBuilderRows(); };
+
+$('drawerClose').onclick = closeDrawer;
+$('drawerBackdrop').onclick = closeDrawer;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('builderModal').classList.contains('open')) closeBuilder();
+    else if (state.drawer.open) closeDrawer();
+  }
+});
+
+$('drawerStar').onclick = () => {
+  if (state.drawer.market && state.drawer.symbol) toggleWatch(state.drawer.market, state.drawer.symbol);
+};
+
+$('drawerTfPills').querySelectorAll('.tf-pill').forEach(btn => {
+  btn.onclick = () => {
+    $('drawerTfPills').querySelectorAll('.tf-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.drawer.tf = btn.dataset.tf;
+    renderDrawerChart();
+  };
+});
+
+$('alertForm').onsubmit = (e) => {
+  e.preventDefault();
+  if (!state.drawer.open) return;
+  const cond = $('alertCondition').value;
+  const thr = $('alertThreshold').value;
+  if (!thr) return;
+  saveAlert(state.drawer.market, state.drawer.symbol, cond, thr).then(() => {
+    $('alertThreshold').value = '';
+    renderAlertsSection(state.drawer.symbol, state.drawer.market);
+    showToast('هشدار قیمتی ثبت شد');
+  });
+};
+
+/* شروع */
+(async () => {
+  await loadWatchlist();
+  await loadAlerts();
+  await loadSavedFilters();
+  renderChips();
+  renderHead();
+  renderTable();
+  updateKpis();
+})();
+</script>
+</body>
+</html>

@@ -591,6 +591,7 @@ async function loadSavedFilters(){
 }
 
 async function toggleWatch(market, symbol){
+  if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای ذخیره در واچ‌لیست، ابتدا وارد حساب سودا شوید یا ثبت‌نام کنید.' })) return;
   const key = market + ':' + symbol;
   const isOn = state.watchlist.has(key);
   if (isOn) state.watchlist.delete(key); else state.watchlist.add(key);
@@ -883,6 +884,7 @@ function applyBuilderRules(){
 }
 
 async function saveCurrentFilter(){
+  if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای ذخیره فیلتر اختصاصی، ابتدا وارد حساب شوید.' })) return;
   const name = ($('savedFilterName').value || '').trim();
   if (!name) { showToast('یک نام برای فیلتر بنویس'); return; }
   const logic = $('builderLogic').value;
@@ -1332,6 +1334,7 @@ $('drawerTfPills').querySelectorAll('.tf-pill').forEach(btn => {
 });
 
 $('alertForm').onsubmit = (e) => {
+  if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای ثبت هشدار قیمتی، ابتدا وارد حساب سودا شوید یا ثبت‌نام کنید.' })) return;
   e.preventDefault();
   if (!state.drawer.open) return;
   const cond = $('alertCondition').value;

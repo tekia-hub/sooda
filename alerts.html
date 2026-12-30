@@ -290,6 +290,7 @@ function renderAlerts(){
 
   box.querySelectorAll('[data-toggle]').forEach(btn => {
     btn.onclick = async () => {
+      if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای مدیریت هشدارها ابتدا وارد حساب شوید.' })) return;
       const idx = Number(btn.dataset.toggle);
       const a = alerts[idx];
       const newVal = !(a.active !== false);
@@ -319,6 +320,7 @@ function renderAlerts(){
 }
 
 $('addAlertBtn').onclick = async () => {
+  if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای ثبت هشدار قیمتی، ابتدا وارد حساب سودا شوید یا ثبت‌نام کنید.' })) return;
   const market = $('newMarket').value;
   const symbol = ($('newSymbol').value || '').trim();
   const condition = $('newCond').value;
@@ -343,6 +345,7 @@ $('addAlertBtn').onclick = async () => {
 };
 
 $('tgTestBtn').onclick = async () => {
+  if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای تست تلگرام ابتدا وارد حساب شوید.' })) return;
   const text = $('tgTestText').value || 'تست سودا';
   const resEl = $('tgResult');
   if (!cfg.supabaseUrl) { resEl.textContent = 'ابتدا Supabase را در config.js تنظیم کن.'; return; }

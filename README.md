@@ -1,21 +1,33 @@
 # سودا — Sooda
 
-برند محتوای بورس تهران: تحلیل روزانه، پوشش زندهٔ بازار و آموزش سرمایه‌گذاری.
+پلتفرم تحلیل و پایش بازار سرمایه ایران با طراحی شیشه‌ای شفاف (Glassmorphism).
 
-## فایل‌ها
+## صفحات
+- index.html — لندینگ‌پیج و لیست انتظار
+- dideban.html — دیده‌بان یکپارچه (آپشن، سهام، صندوق، کالا) + چارت، تابلوخوانی، زنجیره آپشن، فیلترساز و هشدار
+- options-lab.html — آزمایشگاه استراتژی آپشن (بلک-شولز، یونانی‌ها، نمودار سود/زیان)
+- alerts.html — مرکز هشدارها و تست اتصال تلگرام
+- design-system.html — سیستم طراحی شیشه‌ای
+- live-cover-obs.html — کاور پخش زنده برای OBS
 
-| فایل | توضیح |
-|---|---|
-| [`index.html`](index.html) | لندینگ پیج — لینک‌ها و متن‌ها را در آبجکت `CONFIG` ویرایش کنید |
-| [`design-system.html`](design-system.html) | سیستم طراحی شیشه‌ای — رنگ‌ها، تایپوگرافی، دستور شیشه و قطعات |
-| [`live-cover-obs.html`](live-cover-obs.html) | کاور پخش زنده ۱۹۲۰×۱۰۸۰ برای OBS (Browser Source) |
+## فایل‌های مشترک
+- theme.js — تم تاریک/روشن و بهینه‌سازی موبایل
+- favicon.svg — لوگوی برداری سودا
+- build.js و config.js.template — تزریق env در Vercel
+- vercel.json — تنظیمات دیپلوی
 
-## راهنمای سریع
+## جداول Supabase
+- waitlist
+- watchlist_items
+- alerts
+- saved_filters
 
-- **لندینگ:** لینک کانال‌های یوتیوب، آپارات، تلگرام و بله را در `CONFIG.links` بالای اسکریپت `index.html` بگذارید.
-- **کاور OBS:** در OBS یک منبع Browser بسازید، ابعاد ۱۹۲۰×۱۰۸۰ و تیک Local file، سپس `live-cover-obs.html` را انتخاب کنید. متن‌ها و نمادها در `CONFIG` همان فایل است.
-- **شیشه:** انکسار لبهٔ شیشه در Chrome/Chromium (و OBS) کار می‌کند؛ در Safari و Firefox فقط مات‌شدن دیده می‌شود.
+## Edge Function
+- telegram-alert (نیازمند TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID)
+
+## متغیرهای Vercel
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 ## سلب مسئولیت
-
-محتوای سودا صرفاً آموزشی و اطلاع‌رسانی است و توصیهٔ خرید یا فروش هیچ نمادی نیست.
+داده‌های MVP نمونه ساختاری هستند و توصیه خرید/فروش نیستند.

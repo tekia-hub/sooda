@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دیده‌بان سودا — آپشن، سهام، صندوق و کالا</title>
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-a:#8de2d8; --bg-b:#dbe7e9; --bg-c:#e8dfc9;
+  --ink:#14304d; --ink-soft:#425e78;
+  --teal:#14b8a6; --mint:#2dd4bf; --navy:#1b365d;
+  --glass-a:0.12; --glass-b:0.05;
+  --glass-blur:10px; --glass-sat:185%;
+  --shadow-soft:0 22px 48px -16px rgba(18,43,70,.16);
+  --pos:#0d9488; --neg:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  color:var(--ink); min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(900px 520px at 8% 8%, rgba(141,226,216,.85), transparent 60%),
+    radial-gradient(760px 460px at 92% 12%, rgba(168,216,255,.55), transparent 62%),
+    radial-gradient(700px 520px at 50% 88%, rgba(232,223,201,.85), transparent 65%),
+    linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 48%,var(--bg-c) 100%);
+  background-attachment:fixed;
+}
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,calc(var(--glass-a) + .04)) 0%,rgba(235,246,248,var(--glass-b)) 48%,rgba(255,255,255,var(--glass-a)) 100%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.85),inset 0 -1px 2px rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.14),var(--shadow-soft);
+  overflow:hidden;
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:linear-gradient(125deg,rgba(255,138,101,.75) 0%,rgba(255,255,255,.95) 15%,rgba(77,208,225,.82) 34%,rgba(255,255,255,.45) 54%,rgba(100,181,246,.85) 76%,rgba(186,104,200,.65) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;
+}
+.glass::after{
+  content:"";position:absolute;inset:2px;border-radius:inherit;
+  background:radial-gradient(circle at 10% 8%, rgba(255,255,255,.68) 0%, transparent 22%),radial-gradient(circle at 90% 10%, rgba(255,255,255,.45) 0%, transparent 20%);
+  pointer-events:none;z-index:2;
+}
+.glass-content{position:relative;z-index:4}
+.wrap{width:min(1360px,95vw);margin-inline:auto}
+a{color:inherit}
+
+/* نوبار */
+.nav-shell{position:sticky;top:12px;z-index:50;margin-top:12px}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border-radius:999px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;text-decoration:none;}
+.brand-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),#0ea5e9);color:#fff;font-weight:900;}
+.nav-links{display:flex;gap:20px;list-style:none;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
+.nav-links a{text-decoration:none}
+.nav-links a.active{color:var(--ink);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:999px;font-family:inherit;font-weight:700;font-size:.86rem;text-decoration:none;cursor:pointer;border:0;transition:.18s}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6 55%,#0ea5e9);box-shadow:0 10px 22px -10px rgba(15,118,110,.65),inset 0 1px 1px rgba(255,255,255,.45)}
+.btn-glass{color:var(--ink);background:rgba(255,255,255,.25);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
+
+/* هدر صفحه */
+.page-head{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;letter-spacing:-.02em}
+.page-head p{color:var(--ink-soft);font-size:.92rem;margin-top:6px}
+.kpi-row{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{padding:10px 16px;border-radius:18px;min-width:130px}
+.kpi small{display:block;font-size:.72rem;color:var(--ink-soft)}
+.kpi b{font-size:1.05rem;font-weight:800}
+
+/* نوار ابزار و تب‌ها */
+.toolbar{border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.tabs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:999px;border:0;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;background:rgba(255,255,255,.22);color:var(--ink-soft);backdrop-filter:blur(6px);transition:.2s}
+.tab.active{background:var(--ink);color:#fff;box-shadow:0 8px 18px -8px rgba(20,48,77,.45)}
+.search-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;min-width:240px;box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
+.search-box input{border:0;background:transparent;font-family:inherit;font-size:.9rem;color:var(--ink);outline:none;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:6px 13px;border-radius:999px;border:0;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;background:rgba(255,255,255,.22);color:var(--ink-soft);transition:.18s}
+.chip.active{background:rgba(20,184,166,.22);color:#0f766e;box-shadow:inset 0 0 0 1px rgba(20,184,166,.45)}
+
+/* جدول */
+.table-shell{border-radius:30px;padding:10px 6px 6px;overflow:hidden}
+.table-scroll{overflow-x:auto;max-height:64vh;overflow-y:auto;padding:4px 10px 10px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.88rem;min-width:760px}
+thead th{position:sticky;top:0;z-index:5;background:rgba(235,246,248,.82);backdrop-filter:blur(8px);padding:11px 12px;text-align:right;font-size:.78rem;font-weight:700;color:var(--ink-soft);border-bottom:1px solid rgba(255,255,255,.65);cursor:pointer;white-space:nowrap}
+thead th:hover{color:var(--ink)}
+tbody tr{background:rgba(255,255,255,.14);backdrop-filter:blur(4px);transition:.15s;cursor:pointer}
+tbody tr:hover{background:rgba(255,255,255,.28);transform:translateY(-1px)}
+tbody td{padding:11px 12px;white-space:nowrap;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+tbody td:first-child{border-right:1px solid rgba(255,255,255,.35);border-radius:0 16px 16px 0}
+tbody td:last-child{border-left:1px solid rgba(255,255,255,.35);border-radius:16px 0 0 16px}
+.sym{font-weight:800;color:var(--ink)}
+.sub{font-size:.75rem;color:var(--ink-soft)}
+.pos{color:var(--pos);font-weight:700}
+.neg{color:var(--neg);font-weight:700}
+.star-btn{background:none;border:0;font-size:1.15rem;cursor:pointer;line-height:1;opacity:.55;transition:.15s}
+.star-btn.on{opacity:1;color:#f59e0b;transform:scale(1.08)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:700}
+.pill-buy{background:rgba(20,184,166,.18);color:#0f766e}
+.pill-sell{background:rgba(220,38,38,.15);color:#b91c1c}
+.pill-neutral{background:rgba(100,116,139,.16);color:#475569}
+.empty{padding:40px;text-align:center;color:var(--ink-soft);font-weight:600}
+
+/* فوتر */
+.footer{padding:24px 0 38px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--ink-soft)}
+@media(max-width:780px){
+  .nav-links{display:none}
+  .table-scroll{max-height:none}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav-shell">
+  <nav class="glass navbar">
+    <a href="./index.html" class="brand">
+      <span class="brand-mark">س</span>
+      <span>سودا</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">خانه</a></li>
+      <li><a href="./dideban.html" class="active">دیده‌بان</a></li>
+      <li><a href="./index.html#pricing">تعرفه‌ها</a></li>
+    </ul>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-glass" id="resetFilters">پاک‌کردن فیلترها</button>
+      <a href="./index.html#waitlist" class="btn btn-primary">شروع رایگان</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <h1>دیده‌بان سودا</h1>
+      <p>پایش یکپارچه آپشن، سهام، صندوق‌ها و بورس کالا در یک میزکار شیشه‌ای</p>
+    </div>
+    <div class="kpi-row">
+      <div class="glass kpi"><small>نمادهای فعال</small><b id="kpiCount">۰</b></div>
+      <div class="glass kpi"><small>میانگین تغییر</small><b id="kpiAvg">۰٪</b></div>
+      <div class="glass kpi"><small>واچ‌لیست شما</small><b id="kpiWatch">۰</b></div>
+    </div>
+  </section>
+
+  <section class="glass toolbar">
+    <div class="tabs-row">
+      <div class="tabs" id="marketTabs">
+        <button class="tab active" data-market="option">آپشن</button>
+        <button class="tab" data-market="stock">سهام</button>
+        <button class="tab" data-market="fund">صندوق‌ها</button>
+        <button class="tab" data-market="commodity">کالا</button>
+      </div>
+      <div class="search-box">
+        <span style="opacity:.6">🔍</span>
+        <input id="searchInput" type="text" placeholder="جستجوی نماد یا دارایی پایه...">
+      </div>
+    </div>
+    <div class="chips" id="chipFilters"></div>
+  </section>
+
+  <section class="glass table-shell">
+    <div class="table-scroll">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© ۱۴۰۵ سودا — دیده‌بان نسخه ۱ (MVP)</div>
+    <div>داده‌های نمایش‌داده‌شده نمونه ساختاری هستند تا اتصال به منبع واقعی بازار.</div>
+  </footer>
+</main>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const cfg = window.SOODA_CONFIG || {};
+const supabase = (cfg.supabaseUrl && cfg.supabaseAnonKey)
+  ? createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
+  : null;
+
+/* شناسه مرورگر برای ذخیره واچ‌لیست بدون نیاز به لاگین */
+const clientId = (() => {
+  const k = 'sooda_client_id';
+  let v = localStorage.getItem(k);
+  if (!v) { v = 'c-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); }
+  return v;
+})();
+
+/* داده نمونه ۴ بازار */
+const DATA = {
+  option: [
+    { symbol:'ض-خودرو-۶۴۰۰-بهمن', base:'خودرو', type:'خرید', strike:6400, expiry:'۱۴۰۵/۰۱/۲۸', iv:46.2, delta:0.48, price:812, change:3.2, volume:14200, oi:38500, chip:'high-iv' },
+    { symbol:'ط-خودرو-۶۴۰۰-بهمن', base:'خودرو', type:'فروش', strike:6400, expiry:'۱۴۰۵/۰۱/۲۸', iv:44.8, delta:-0.51, price:690, change:-1.8, volume:9800, oi:27200, chip:'high-iv' },
+    { symbol:'ض-فولاد-۹۰۰۰-اسفند', base:'فولاد', type:'خرید', strike:9000, expiry:'۱۴۰۵/۰۲/۲۵', iv:38.5, delta:0.55, price:1140, change:4.1, volume:22100, oi:51200, chip:'liquid' },
+    { symbol:'ط-فولاد-۹۰۰۰-اسفند', base:'فولاد', type:'فروش', strike:9000, expiry:'۱۴۰۵/۰۲/۲۵', iv:37.1, delta:-0.44, price:760, change:-0.9, volume:15400, oi:33900, chip:'liquid' },
+    { symbol:'ض-شستا-۱۸۰۰-فروردین', base:'شستا', type:'خرید', strike:1800, expiry:'۱۴۰۵/۰۱/۲۰', iv:51.4, delta:0.39, price:145, change:6.8, volume:31200, oi:64000, chip:'cheap' },
+    { symbol:'ط-شستا-۱۸۰۰-فروردین', base:'شستا', type:'فروش', strike:1800, expiry:'۱۴۰۵/۰۱/۲۰', iv:49.9, delta:-0.58, price:210, change:-2.2, volume:18900, oi:42100, chip:'cheap' },
+    { symbol:'ض-اهرم-۳۵۰۰-بهمن', base:'اهرم', type:'خرید', strike:3500, expiry:'۱۴۰۵/۰۱/۲۸', iv:42.7, delta:0.52, price:420, change:2.9, volume:26300, oi:47800, chip:'liquid' }
+  ],
+  stock: [
+    { symbol:'فولاد', name:'فولاد مبارکه', price:8640, change:2.1, volume:412000000, value:'۳٫۵ همت', flow:'+۱۲۴ میلیارد', perCapita:'+۱۸٪', chip:'big-inflow' },
+    { symbol:'خودرو', name:'ایران خودرو', price:6420, change:-0.8, volume:288000000, value:'۱٫۸ همت', flow:'-۴۵ میلیارد', perCapita:'-۹٪', chip:'neutral' },
+    { symbol:'وبملت', name:'بانک ملت', price:4120, change:1.4, volume:195000000, value:'۸۱۰ میلیارد', flow:'+۳۸ میلیارد', perCapita:'+۱۱٪', chip:'big-inflow' },
+    { symbol:'شستا', name:'سرمایه‌گذاری تأمین اجتماعی', price:1812, change:3.6, volume:520000000, value:'۹۴۰ میلیارد', flow:'+۷۶ میلیارد', perCapita:'+۲۲٪', chip:'big-inflow' },
+    { symbol:'کگل', name:'گل‌گهر', price:11250, change:-1.2, volume:96000000, value:'۱٫۱ همت', flow:'-۲۱ میلیارد', perCapita:'-۵٪', chip:'neutral' },
+    { symbol:'اهرم', name:'صندوق اهرم', price:3510, change:2.7, volume:340000000, value:'۱٫۲ همت', flow:'+۵۸ میلیارد', perCapita:'+۱۵٪', chip:'liquid' }
+  ],
+  fund: [
+    { symbol:'اهرم', name:'صندوق اهرمی اهرم', nav:3610, price:3510, discount:-2.77, change:2.7, volume:340000000, type:'اهرمی', chip:'discount' },
+    { symbol:'طلا', name:'صندوق طلای سودا', nav:18450, price:18620, discount:0.92, change:1.1, volume:88000000, type:'طلا', chip:'premium' },
+    { symbol:'درآمد', name:'صندوق درآمد ثابت', nav:1000, price:1002, discount:0.2, change:0.1, volume:12000000, type:'درآمد ثابت', chip:'stable' },
+    { symbol:'آسام', name:'صندوق سهامی آسام', nav:2210, price:2180, discount:-1.36, change:1.8, volume:45000000, type:'سهامی', chip:'discount' },
+    { symbol:'کمند', name:'صندوق کالایی کامودیتی', nav:15300, price:15410, discount:0.72, change:-0.4, volume:23000000, type:'کالایی', chip:'premium' }
+  ],
+  commodity: [
+    { symbol:'گواهی سپرده طلا ۱۸ عیار', underlying:'طلا', expiry:'۱۴۰۵/۰۳/۳۰', price:18450, change:1.3, volume:9200, oi:14800, unit:'گرم', chip:'gold' },
+    { symbol:'گواهی زعفران نگین', underlying:'زعفران', expiry:'۱۴۰۵/۰۲/۱۵', price:118500, change:-1.7, volume:4200, oi:7100, unit:'گرم', chip:'saffron' },
+    { symbol:'قرارداد آتی مس', underlying:'مس', expiry:'۱۴۰۵/۰۲/۲۵', price:74200, change:2.4, volume:6800, oi:11200, unit:'کیلوگرم', chip:'metal' },
+    { symbol:'گواهی صندوق طلای کالایی', underlying:'طلا', expiry:'—', price:15280, change:0.9, volume:15400, oi:22000, unit:'واحد', chip:'gold' },
+    { symbol:'آتی آلومینیوم', underlying:'آلومینیوم', expiry:'۱۴۰۵/۰۲/۲۵', price:48900, change:-0.6, volume:5100, oi:8900, unit:'کیلومتر', chip:'metal' }
+  ]
+};
+
+/* تعریف ستون‌ها برای هر بازار */
+const COLUMNS = {
+  option: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'قرارداد آپشن', sortable:true },
+    { key:'base', label:'دارایی پایه', sortable:true },
+    { key:'type', label:'نوع', sortable:true },
+    { key:'strike', label:'قیمت اعمال', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'expiry', label:'سررسید', sortable:true },
+    { key:'iv', label:'IV', sortable:true, fmt:v=>v.toFixed(1)+'٪' },
+    { key:'delta', label:'Delta', sortable:true, fmt:v=>v.toFixed(2) },
+    { key:'price', label:'آخرین قیمت', sortable:true, fmt:v=>v.toLocaleString('fa-IR')+' ریال' },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'oi', label:'موقعیت باز', sortable:true, fmt:v=>v.toLocaleString('fa-IR') }
+  ],
+  stock: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'نماد', sortable:true },
+    { key:'name', label:'شرکت', sortable:true },
+    { key:'price', label:'آخرین قیمت', sortable:true, fmt:v=>v.toLocaleString('fa-IR')+' ریال' },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'value', label:'ارزش معاملات', sortable:true },
+    { key:'flow', label:'جریان پول', sortable:true },
+    { key:'perCapita', label:'سرانه خرید', sortable:true }
+  ],
+  fund: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'نماد', sortable:true },
+    { key:'name', label:'نام صندوق', sortable:true },
+    { key:'type', label:'نوع', sortable:true },
+    { key:'nav', label:'NAV', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'price', label:'قیمت بازار', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'discount', label:'حباب/تخفیف', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') }
+  ],
+  commodity: [
+    { key:'star', label:'★', sortable:false },
+    { key:'symbol', label:'نماد / گواهی', sortable:true },
+    { key:'underlying', label:'دارایی پایه', sortable:true },
+    { key:'unit', label:'واحد', sortable:true },
+    { key:'expiry', label:'سررسید', sortable:true },
+    { key:'price', label:'قیمت', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'change', label:'تغییر', sortable:true, fmt:v=>fmtChange(v) },
+    { key:'volume', label:'حجم', sortable:true, fmt:v=>v.toLocaleString('fa-IR') },
+    { key:'oi', label:'موقعیت باز', sortable:true, fmt:v=>v.toLocaleString('fa-IR') }
+  ]
+};
+
+const CHIPS = {
+  option: [
+    { key:'all', label:'همه' },
+    { key:'high-iv', label:'IV بالا' },
+    { key:'liquid', label:'پرنقدشونده' },
+    { key:'cheap', label:'ارزان‌تر از تئوریک' }
+  ],
+  stock: [
+    { key:'all', label:'همه' },
+    { key:'big-inflow', label:'ورود پول درشت' },
+    { key:'liquid', label:'پرگردش' },
+    { key:'neutral', label:'خنثی' }
+  ],
+  fund: [
+    { key:'all', label:'همه' },
+    { key:'discount', label:'با تخفیف' },
+    { key:'premium', label:'حباب مثبت' },
+    { key:'stable', label:'درآمد ثابت' }
+  ],
+  commodity: [
+    { key:'all', label:'همه' },
+    { key:'gold', label:'طلا' },
+    { key:'metal', label:'فلزات پایه' },
+    { key:'saffron', label:'زعفران' }
+  ]
+};
+
+/* State */
+const state = {
+  market: 'option',
+  query: '',
+  chip: 'all',
+  sortKey: null,
+  sortDir: 'desc',
+  watchlist: new Set(), // "market:symbol"
+  alerts: new Set()
+};
+
+const $ = id => document.getElementById(id);
+const fmtChange = v => (v > 0 ? '+' : '') + v.toFixed(2) + '٪';
+
+/* بارگذاری واچ‌لیست از Supabase یا localStorage */
+async function loadWatchlist(){
+  const localKey = 'sooda_watchlist_' + clientId;
+  try {
+    if (supabase) {
+      const { data, error } = await supabase.from('watchlist_items').select('market,symbol').eq('client_id', clientId);
+      if (!error && data) {
+        data.forEach(r => state.watchlist.add(r.market + ':' + r.symbol));
+      }
+    }
+  } catch(e) {}
+  if (state.watchlist.size === 0) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(localKey) || '[]');
+      arr.forEach(k => state.watchlist.add(k));
+    } catch(e) {}
+  }
+  updateKpis();
+}
+
+async function toggleWatch(market, symbol){
+  const key = market + ':' + symbol;
+  const isOn = state.watchlist.has(key);
+  if (isOn) state.watchlist.delete(key); else state.watchlist.add(key);
+
+  // ذخیره لوکال
+  try {
+    localStorage.setItem('sooda_watchlist_' + clientId, JSON.stringify([...state.watchlist]));
+  } catch(e) {}
+
+  // همگام‌سازی با Supabase
+  if (supabase) {
+    try {
+      if (isOn) {
+        await supabase.from('watchlist_items').delete().eq('client_id', clientId).eq('market', market).eq('symbol', symbol);
+      } else {
+        await supabase.from('watchlist_items').insert({ client_id: clientId, market, symbol });
+      }
+    } catch(e) {}
+  }
+  renderTable();
+  updateKpis();
+}
+
+/* فیلتر و مرتب‌سازی */
+function getFiltered(){
+  let rows = [...(DATA[state.market] || [])];
+  if (state.chip !== 'all') rows = rows.filter(r => r.chip === state.chip);
+  if (state.query.trim()) {
+    const q = state.query.trim().toLowerCase();
+    rows = rows.filter(r => {
+      const hay = Object.values(r).join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  if (state.sortKey) {
+    const k = state.sortKey;
+    rows.sort((a,b) => {
+      const va = a[k], vb = b[k];
+      if (typeof va === 'number' && typeof vb === 'number') return state.sortDir === 'asc' ? va - vb : vb - va;
+      return state.sortDir === 'asc'
+        ? String(va).localeCompare(String(vb), 'fa')
+        : String(vb).localeCompare(String(va), 'fa');
+    });
+  }
+  return rows;
+}
+
+function updateKpis(){
+  const rows = DATA[state.market] || [];
+  $('kpiCount').textContent = rows.length.toLocaleString('fa-IR');
+  const avg = rows.length ? rows.reduce((s,r)=>s + (r.change || 0), 0) / rows.length : 0;
+  const el = $('kpiAvg');
+  el.textContent = (avg>0?'+':'') + avg.toFixed(2) + '٪';
+  el.className = avg >= 0 ? 'pos' : 'neg';
+  $('kpiWatch').textContent = [...state.watchlist].filter(k=>k.startsWith(state.market+':')).length.toLocaleString('fa-IR');
+}
+
+function renderChips(){
+  const box = $('chipFilters');
+  box.innerHTML = '';
+  (CHIPS[state.market] || []).forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state.chip === c.key ? ' active' : '');
+    b.textContent = c.label;
+    b.onclick = () => { state.chip = c.key; renderChips(); renderTable(); };
+    box.appendChild(b);
+  });
+}
+
+function renderHead(){
+  const thead = $('tableHead');
+  const cols = COLUMNS[state.market] || [];
+  thead.innerHTML = '<tr>' + cols.map(c => {
+    const arrow = state.sortKey === c.key ? (state.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+    return `<th data-key="${c.key}">${c.label}${arrow}</th>`;
+  }).join('') + '</tr>';
+
+  thead.querySelectorAll('th').forEach(th => {
+    const key = th.dataset.key;
+    const col = cols.find(c=>c.key===key);
+    if (!col || !col.sortable) return;
+    th.onclick = () => {
+      if (state.sortKey === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      else { state.sortKey = key; state.sortDir = 'desc'; }
+      renderHead(); renderTable();
+    };
+  });
+}
+
+function renderTable(){
+  const cols = COLUMNS[state.market] || [];
+  const rows = getFiltered();
+  const tbody = $('tableBody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="${cols.length}"><div class="empty">موردی با این فیلتر پیدا نشد.</div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(r => {
+    const isWatched = state.watchlist.has(state.market + ':' + r.symbol);
+    const tds = cols.map(c => {
+      if (c.key === 'star') {
+        return `<td><button class="star-btn ${isWatched?'on':''}" data-sym="${r.symbol}" title="افزودن به واچ‌لیست">★</button></td>`;
+      }
+      let val = r[c.key];
+      if (c.fmt) val = c.fmt(val);
+      if (c.key === 'change' || c.key === 'discount') {
+        const num = Number(r[c.key]);
+        val = `<span class="${num>=0?'pos':'neg'}">${val}</span>`;
+      }
+      if (c.key === 'symbol' && state.market === 'option') {
+        val = `<span class="sym">${r.symbol}</span>`;
+      }
+      if (c.key === 'type') {
+        val = `<span class="pill ${r.type==='خرید'?'pill-buy':'pill-sell'}">${r.type}</span>`;
+      }
+      return `<td>${val}</td>`;
+    }).join('');
+    return `<tr data-sym="${r.symbol}">${tds}</tr>`;
+  }).join('');
+
+  tbody.querySelectorAll('.star-btn').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      toggleWatch(state.market, btn.dataset.sym);
+    };
+  });
+}
+
+/* رویدادها */
+$('marketTabs').querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#marketTabs .tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.market = btn.dataset.market;
+    state.chip = 'all';
+    state.sortKey = null;
+    renderChips(); renderHead(); renderTable(); updateKpis();
+  };
+});
+
+$('searchInput').oninput = (e) => {
+  state.query = e.target.value;
+  renderTable();
+};
+
+$('resetFilters').onclick = () => {
+  state.query = '';
+  $('searchInput').value = '';
+  state.chip = 'all';
+  state.sortKey = null;
+  renderChips(); renderHead(); renderTable();
+};
+
+/* شروع */
+(async () => {
+  await loadWatchlist();
+  renderChips();
+  renderHead();
+  renderTable();
+  updateKpis();
+})();
+</script>
+</body>
+</html>

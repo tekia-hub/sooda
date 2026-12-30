@@ -2,6 +2,9 @@
   var GUEST_KEY = 'sooda_guest_client_id';
   var CLIENT_KEY = 'sooda_client_id';
   var sb = null;
+  var currentUser = null;
+  var modalEl = null;
+  var mode = 'signup';
 
   function randomGuestId() {
     return 'c-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -37,33 +40,30 @@
     return window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
   }
 
-  var modalEl = null;
-  var mode = 'login';
-
   function buildModal() {
     if (modalEl) return modalEl;
     var wrap = document.createElement('div');
     wrap.id = 'sooda-auth-modal';
     wrap.style.cssText = 'position:fixed;inset:0;z-index:1300;display:none;align-items:center;justify-content:center;background:rgba(10,25,40,.38);backdrop-filter:blur(6px);padding:16px;';
     wrap.innerHTML =
-      '<div style="width:min(420px,96vw);border-radius:28px;padding:24px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(230,244,247,.8));border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 70px -20px rgba(10,30,50,.45);font-family:Vazirmatn,Tahoma,sans-serif;color:#14304d;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+      '<div style="width:min(420px,96vw);border-radius:28px;padding:24px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(230,244,247,.85));border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 70px -20px rgba(10,30,50,.45);font-family:Vazirmatn,Tahoma,sans-serif;color:#14304d;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
           '<h3 id="sooda-auth-title" style="margin:0;font-size:1.08rem;font-weight:900;">ورود به سودا</h3>' +
           '<button id="sooda-auth-close" type="button" style="width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.6);font-weight:900;">✕</button>' +
         '</div>' +
+        '<div id="sooda-auth-reason" style="font-size:.8rem;line-height:1.7;color:#0f5c56;background:rgba(20,184,166,.12);border-radius:12px;padding:8px 10px;margin-bottom:12px;display:none;"></div>' +
         '<div style="display:flex;gap:8px;margin-bottom:14px;">' +
-          '<button id="sooda-tab-login" type="button" style="flex:1;padding:9px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;font-weight:800;background:#14304d;color:#fff;">ورود</button>' +
-          '<button id="sooda-tab-signup" type="button" style="flex:1;padding:9px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;font-weight:700;background:rgba(255,255,255,.45);color:#14304d;">ثبت‌نام</button>' +
+          '<button id="sooda-tab-login" type="button" style="flex:1;padding:9px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;font-weight:700;background:rgba(255,255,255,.45);color:#14304d;">ورود</button>' +
+          '<button id="sooda-tab-signup" type="button" style="flex:1;padding:9px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;font-weight:800;background:#14304d;color:#fff;">ثبت‌نام</button>' +
         '</div>' +
         '<form id="sooda-auth-form" style="display:flex;flex-direction:column;gap:10px;">' +
-          '<input id="sooda-auth-email" type="email" required placeholder="ایمیل شما" style="font-family:inherit;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);outline:none;font-size:.9rem;">' +
-          '<input id="sooda-auth-pass" type="password" required minlength="6" placeholder="رمز عبور (حداقل ۶ کاراکتر)" style="font-family:inherit;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);outline:none;font-size:.9rem;">' +
+          '<input id="sooda-auth-email" type="email" required placeholder="ایمیل شما" style="font-family:inherit;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);outline:none;font-size:.9rem;">' +
+          '<input id="sooda-auth-pass" type="password" required minlength="6" placeholder="رمز عبور (حداقل ۶ کاراکتر)" style="font-family:inherit;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);outline:none;font-size:.9rem;">' +
           '<button id="sooda-auth-submit" type="submit" style="margin-top:6px;padding:11px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6,#0ea5e9);">ادامه</button>' +
         '</form>' +
         '<div id="sooda-auth-msg" style="min-height:1.4em;font-size:.8rem;margin-top:10px;color:#425e78;"></div>' +
       '</div>';
     document.body.appendChild(wrap);
-
     wrap.addEventListener('click', function (e) { if (e.target === wrap) closeModal(); });
     wrap.querySelector('#sooda-auth-close').onclick = closeModal;
     modalEl = wrap;
@@ -81,9 +81,17 @@
     w.querySelector('#sooda-auth-msg').textContent = '';
   }
 
-  function openModal(m) {
-    buildModal().style.display = 'flex';
-    setMode(m || 'login');
+  function openModal(m, reason) {
+    var w = buildModal();
+    w.style.display = 'flex';
+    setMode(m || 'signup');
+    var rEl = w.querySelector('#sooda-auth-reason');
+    if (reason) {
+      rEl.textContent = reason;
+      rEl.style.display = 'block';
+    } else {
+      rEl.style.display = 'none';
+    }
   }
 
   function closeModal() {
@@ -119,13 +127,8 @@
   async function migrateGuestIfNeeded(userId) {
     var guest = ensureGuestId();
     if (!guest || guest === userId) return;
-    var flagKey = 'sooda_migrated_' + userId + '_' + guest;
-    if (localStorage.getItem(flagKey) === '1') return;
     try {
-      var r = await sb.rpc('migrate_guest_data', { p_guest_id: guest });
-      if (!r.error) {
-        localStorage.setItem(flagKey, '1');
-      }
+      await sb.rpc('migrate_guest_data', { p_guest_id: guest });
     } catch (e) {}
   }
 
@@ -133,7 +136,6 @@
     var navbar = document.querySelector('.navbar');
     if (!navbar) return;
 
-    // پنهان کردن دکمه‌های ثابت «ورود» داخل نوبار لندینگ
     navbar.querySelectorAll('a,button').forEach(function (el) {
       if (el.classList.contains('auth-nav-btn') || el.classList.contains('theme-toggle-btn')) return;
       var t = (el.textContent || '').trim();
@@ -149,16 +151,8 @@
       navbar.appendChild(btn);
     }
 
-    var session = null;
-    if (sb) {
-      try {
-        var r = await sb.auth.getSession();
-        session = r && r.data ? r.data.session : null;
-      } catch (e) {}
-    }
-
-    if (session && session.user) {
-      btn.textContent = '👤 ' + (session.user.email || 'حساب من');
+    if (currentUser) {
+      btn.textContent = '👤 ' + (currentUser.email || 'حساب من');
       btn.title = 'خروج از حساب';
       btn.onclick = async function () {
         await sb.auth.signOut();
@@ -181,18 +175,32 @@
     var current = localStorage.getItem(CLIENT_KEY);
 
     if (session && session.user) {
+      currentUser = session.user;
       await migrateGuestIfNeeded(session.user.id);
       if (current !== session.user.id) {
         setActiveClientId(session.user.id);
         location.reload();
       }
     } else {
+      currentUser = null;
       if (current !== guest) {
         setActiveClientId(guest);
         location.reload();
       }
     }
   }
+
+  window.soodaAuth = {
+    isLoggedIn: function () { return !!currentUser; },
+    getUser: function () { return currentUser; },
+    requireAuth: function (opts) {
+      opts = opts || {};
+      if (currentUser) return true;
+      bindModalEvents();
+      openModal(opts.mode || 'signup', opts.reason || 'برای این کار ابتدا وارد حساب سودا شوید یا ثبت‌نام کنید.');
+      return false;
+    }
+  };
 
   document.addEventListener('DOMContentLoaded', function () {
     ensureGuestId();
